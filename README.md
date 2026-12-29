@@ -11,7 +11,7 @@ with four working rules, free web search and free code search.
 ![DeepSeek V4.1 Flash](https://img.shields.io/badge/DeepSeek-V4.1_Flash-4D6BFE)
 ![Dependencies: none](https://img.shields.io/badge/dependencies-none-2ea44f)
 
-[Quick start](#quick-start) · [Results](#results) · [Web search](#web-search) · [Run on a server](#run-on-a-server) · [Safety](#safety)
+[Quick start](#quick-start) · [Results](#results) · [Web search](#web-search) · [Settings](#settings) · [Safety](#safety)
 
 </div>
 
@@ -90,46 +90,18 @@ Put your keys in `~/.pi/agent/.env`, as in [`.env.example`](.env.example). All t
 
 Your queries and the addresses of the pages you read are sent to these services.
 
-## Run on a server
+## Settings
 
-Give the workers their own user on another machine, and they keep going after you disconnect.
-
-**1. Set up the worker user.** After the quick start, make DeepSeek the default model and let Pi wait through rate limits. This replaces the user's Pi settings:
+To make DeepSeek the default model and let Pi wait through rate limits, use the included [`settings.json`](settings.json). This replaces your current Pi settings:
 
 ```bash
 cp ~/.pi/agent/git/github.com/r-witz/pi-worker/settings.json ~/.pi/agent/settings.json
 pi install git:github.com/r-witz/pi-worker
-sudo loginctl enable-linger "$USER"   # or run it as root for this user
 ```
 
-**2. Start a job.** It returns at once and runs in the background:
+You can then leave out `--model`.
 
-```bash
-systemd-run --user --collect --unit=job-parser \
-  --working-directory="$HOME/my-project" \
-  -p RuntimeMaxSec=40min \
-  -p StandardOutput=truncate:"$HOME/parser.out" \
-  -p StandardError=truncate:"$HOME/parser.log" \
-  pi --session-id parser -p "Fix the failing test in src/parser"
-```
-
-**3. Come back later.** The answer is in `parser.out`. If that file is empty, the job failed and `parser.log` may say why.
-
-**4. Send corrections.** Run the same command with a new message. The same `--session-id` and directory continue the job with everything the worker already knows.
-
-> [!TIP]
-> Give each job its own copy of the project. On OpenCode Go, about 12 workers at once is a safe limit.
-
-<details>
-<summary>Use another provider</summary>
-
-<br>
-
-Log in with `pi auth login <provider>`, then change both `defaultProvider` and `defaultModel` in `~/.pi/agent/settings.json`. The same model can have another name there: `pi --list-models deepseek` shows them all.
-
-Always keep `defaultProvider`. Without it, Pi ignores the model you chose and picks its own.
-
-</details>
+To use another provider, log in with `pi auth login <provider>`, then change both `defaultProvider` and `defaultModel` in that file. The same model can have another name there: `pi --list-models deepseek` shows them all.
 
 ## Safety
 
