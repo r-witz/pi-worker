@@ -2,9 +2,5 @@
   "defaultProvider": "opencode-go",
   "defaultModel": "deepseek-v4.1-flash",
   "defaultThinkingLevel": "high",
-  "enableInstallTelemetry": false,
-  "retry": {
-    "maxRetries": 10,
-    "baseDelayMs": 5000
-  }
+  "retry": { "maxRetries": 10, "baseDelayMs": 5000 }
 }

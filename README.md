@@ -92,16 +92,18 @@ Your queries and the addresses of the pages you read are sent to these services.
 
 ## Settings
 
-To make DeepSeek the default model and let Pi wait through rate limits, use the included [`settings.json`](settings.json). This replaces your current Pi settings:
+Optional. To avoid typing `--model` every time, add the lines from [`settings.json`](settings.json) to your own `~/.pi/agent/settings.json`, next to what is already there:
 
-```bash
-cp ~/.pi/agent/git/github.com/r-witz/pi-worker/settings.json ~/.pi/agent/settings.json
-pi install git:github.com/r-witz/pi-worker
+```json
+"defaultProvider": "opencode-go",
+"defaultModel": "deepseek-v4.1-flash",
+"defaultThinkingLevel": "high",
+"retry": { "maxRetries": 10, "baseDelayMs": 5000 }
 ```
 
-You can then leave out `--model`.
+The first three make DeepSeek the default model. The last one makes Pi keep trying for about 7 minutes when the provider is busy, instead of giving up after a few seconds.
 
-To use another provider, log in with `pi auth login <provider>`, then change both `defaultProvider` and `defaultModel` in that file. The same model can have another name there: `pi --list-models deepseek` shows them all.
+Not using OpenCode Go? Log in with `pi auth login <provider>`, then put that provider and its name for the model in the first two lines. `pi --list-models deepseek` shows the names.
 
 ## Safety
 
