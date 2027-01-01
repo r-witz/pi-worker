@@ -1,6 +1,6 @@
 {
-  "defaultProvider": "opencode-go",
-  "defaultModel": "deepseek-v4.1-flash",
+  "defaultProvider": "routerplus",
+  "defaultModel": "deepseek/deepseek-v4.1-flash-1214",
   "defaultThinkingLevel": "high",
   "retry": { "maxRetries": 10, "baseDelayMs": 5000 }
 }

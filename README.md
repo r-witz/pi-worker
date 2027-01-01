@@ -29,17 +29,19 @@ flowchart LR
 
 ## Quick start
 
-You need [Pi](https://pi.dev) and an [OpenCode Go](https://opencode.ai/docs/go/) key.
+You need [Pi](https://pi.dev) and a [RouterPlus Pass](https://app.routerplus.com/pass), with a key from [its console](https://app.routerplus.com/console/keys).
+
+Pi does not know RouterPlus yet, so copy [`models.json`](models.json) to `~/.pi/agent/models.json`. If you already have that file, add the `routerplus` block to its `providers`. Then:
 
 ```bash
 pi install git:github.com/r-witz/pi-worker
-pi auth login opencode-go
+pi auth login routerplus
 ```
 
 Give it a job:
 
 ```bash
-pi --model opencode-go/deepseek-v4.1-flash:high -p "Fix the failing test in src/parser"
+pi --model routerplus/deepseek/deepseek-v4.1-flash-1214:high -p "Fix the failing test in src/parser"
 ```
 
 That's it. For web search, [add a free key](#web-search).
@@ -95,15 +97,15 @@ Your queries and the addresses of the pages you read are sent to these services.
 Optional. To avoid typing `--model` every time, add the lines from [`settings.json`](settings.json) to your own `~/.pi/agent/settings.json`, next to what is already there:
 
 ```json
-"defaultProvider": "opencode-go",
-"defaultModel": "deepseek-v4.1-flash",
+"defaultProvider": "routerplus",
+"defaultModel": "deepseek/deepseek-v4.1-flash-1214",
 "defaultThinkingLevel": "high",
 "retry": { "maxRetries": 10, "baseDelayMs": 5000 }
 ```
 
 The first three make DeepSeek the default model. The last one makes Pi keep trying for about 7 minutes when the provider is busy, instead of giving up after a few seconds.
 
-Not using OpenCode Go? Log in with `pi auth login <provider>`, then put that provider and its name for the model in the first two lines. `pi --list-models deepseek` shows the names.
+Not using RouterPlus? Log in with `pi auth login <provider>`, then put that provider and its name for the model in the first two lines. `pi --list-models deepseek` shows the names.
 
 ## Safety
 
